@@ -509,7 +509,7 @@ V.experience=()=>`<h2>My experience and how this demo shows it</h2><p class=mu>E
 <div class=card><h3>How I introduce this demo</h3><p>“This is a demo I built on synthetic data to show how I would approach your five challenges. The delivery behind it is on my CV, from Google Cloud and CMA CGM. The numbers you see here are illustrative, not results.”</p><p class=note>Avoid saying: that the demo figures are real results, that Deloitte validated the demo, that you have built on Foundry beyond adjacent exposure, or that you have delivered export control work.</p></div></div>`;
 FR['My experience']='Mon expérience';
 delete V.experience;
-function render(){const h=(location.hash||'#home').slice(1),v=V[h]?h:'home';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));$('#cnt').textContent=open().length;$('#v').innerHTML=V[v]();if(v==='agent')draw();if(v==='performance'){biUpdate();capUpdate()}}
+function render(){const h=(location.hash||'#home').slice(1),v=V[h]?h:'home';document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));$('#cnt').textContent=open().length;$('#v').innerHTML=V[v]();if(v==='agent')draw();if(v==='performance'){biUpdate();capUpdate();renderPerfReportHistory()}}
 addEventListener('hashchange',render);
 document.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-p],[data-go],[data-act],[data-s],[data-sim],[data-agent-perf]');if(!t)return;const d=t.dataset;
 if('agentPerf' in d){runPerfAgent(AGENT_PERF_PROMPTS[+d.agentPerf]);}
