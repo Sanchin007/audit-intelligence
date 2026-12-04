@@ -127,6 +127,55 @@ svg g[data-ot]{cursor:pointer}svg g[data-ot]:hover rect.b{stroke:var(--bl);strok
 :root[data-theme="light"] .hero h1{ background-image:linear-gradient(90deg,#1a73e8 0%,#8430ce 48%,#c5221f 100%); background-size:260% 100%; background-position:0% 50%; animation:auditGlowFlow 5s ease-in-out infinite; filter:drop-shadow(0 0 10px #8430ce55); }
 @keyframes auditGlowFlow{ 0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 7px #8ab4f844)} 50%{background-position:100% 50%;filter:drop-shadow(0 0 17px #c58af988)} }
 @media(prefers-reduced-motion:reduce){ .hero h1,:root[data-theme="light"] .hero h1{ animation:none; background-position:50% 50%; filter:none; will-change:auto; } }
+
+/* Agent command centre layout repair */
+.aig{
+  width:100%;
+  min-width:0;
+  grid-template-columns:minmax(210px, .82fr) minmax(0, 1.48fr) minmax(235px, .9fr);
+  align-items:start;
+  gap:14px;
+}
+.aig > *, .aig .card{min-width:0;max-width:100%}
+.aig .gal{box-sizing:border-box;min-width:0;overflow:hidden;padding:12px}
+.aig .gal .lab{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:6px;
+  min-width:0;
+}
+.aig .gal .lab b{
+  display:block;
+  width:100%;
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.4;
+}
+.aig .gal .lab .tag{
+  display:inline-block;
+  max-width:100%;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+.aig .gal p{overflow-wrap:anywhere}
+.aig .g{min-width:0}
+.aig .g .card{min-width:0}
+.aig .lab{min-width:0;flex-wrap:wrap}
+.aig .lab > *{min-width:0}
+@media(max-width:1180px){
+  .aig{grid-template-columns:minmax(210px,.8fr) minmax(0,1.5fr)}
+  .aig > .card:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .aig{grid-template-columns:minmax(0,1fr)}
+  .aig > .card:last-child{grid-column:auto}
+  .aig .gal{margin-bottom:8px}
+}
+
 </style><script>try{document.documentElement.dataset.theme=localStorage.getItem("aip-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script></head><body>
 <div class="top"><div class="logo">O</div><b>Operational Performance Intelligence</b><span class="tag">Operational performance workspace</span><span class="sp"></span><span class="tag g"><span class=dot></span>Live demo</span><span class="tag">KPI monitoring</span><span class="tag">Root-cause analysis</span><button class="btn s" data-lang aria-label="Language">FR</button><a class="btn" href="#sharing" style="text-decoration:none">Share</a><button class="btn s" id="thm" type="button">☀ Daylight</button></div>
 <div class="app"><nav class="side" id="nav"><a href="#home">Overview</a><a href="#journey">End-to-end AI workflow</a><a href="#agentstudio">AI agent command centre</a><a href="#performance">Performance dashboard</a><a href="#kpis">KPI framework</a><a href="#workflow">Root-cause analysis</a><a href="#controlroom">Control Room & capacity</a></nav>
