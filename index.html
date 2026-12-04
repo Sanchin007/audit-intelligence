@@ -523,18 +523,55 @@ const _rp=V.process;V.process=()=>{setTimeout(()=>{if(location.hash==='#process'
 
 const AG=[['Understand','Reads a plain-language request in English or French and extracts intent, region, dates and thresholds.'],['Plan','Chooses and orders allow-listed tests, within 5 rounds and 20 calls.'],['Test','Runs deterministic SQL and Python checks on the full population, plus anomaly scoring.'],['Challenge','Lists alternative explanations and missing evidence before explaining any lead.'],['Route','Sends each lead to a named reviewer by severity, role and SLA.'],['Draft','Prepares a working paper for human review. A person signs off.']];
 const TC=Object.entries(TL.reduce((o,t)=>(o[t[1]]=(o[t[1]]||0)+1,o),{}));
-V.home=()=>`<div class=hero><span class=tag>Gemini on Vertex AI · Synthetic demo data</span><h1>What would you like to improve today?</h1><p class=mu style="font-size:16px">Ask in plain language. An agent investigates the full population, challenges its own findings and hands named reviewers evidence they can act on.</p>
-<div class=pbox><textarea id=hq aria-label="Audit request" placeholder="For example: duplicate supplier invoices in EMEA over the last 90 days above €10k"></textarea><div class=pf><span class=tag>Gemini</span><span class=tag>Read-only</span><span class=sp></span><span class=mu style="font-size:12px">Ctrl+Enter</span><button class=btn data-hgo>Run</button></div></div>
-<div class=row style="margin-top:12px">${Object.entries(S).map(([k,x])=>`<button class="btn s" data-hp=${k}>${x.label}</button>`).join('')}</div></div>
-${nlpSec()}<div class=sec><h2>Introduction</h2><p class=mu>Audit used to depend on samples, e-mail chains and Word templates. This platform runs continuous assurance across 12 countries and 8 business units.</p>
-<div class="g g3"><div class=card><h3>The problem</h3><p class=mu>Manual sampling covers a small slice of the population. Evidence chasing and working papers take most of the effort.</p></div><div class=card><h3>The platform</h3><p class=mu>Governed data in BigQuery, scheduled control runs, and an agent that works through registered tools.</p></div><div class=card><h3>The principle</h3><p class=mu>Agents investigate. Findings are leads, not verdicts. A named specialist decides every outcome.</p></div></div></div>
-<div class=sec><h2>Modelled on two different clients</h2><p class=mu>The same agent, tools and guardrails, applied to very different operations.</p><div class="g g2"><div class=card><h3>CMA CGM</h3><p class=mu>Sea freight, air freight and logistics: duplicate invoices, pricing leakage, fleet utilisation, air cargo weight and surcharge variance, detention and demurrage.</p></div><div class=card><h3>Dassault Systèmes</h3><p class=mu>Software licensing, cloud and R&D spend, procurement and export control: usage above entitlement, spend above commitment, supplier changes, technology transfers.</p></div></div><div class=row style="margin-top:14px"><a class="btn s" href="#clients" style="text-decoration:none">Explore both clients</a></div></div>
-<div class=sec><h2>Meet the agent</h2><p class=mu>Six steps from question to reviewable evidence. Every step is logged.</p>
-<div class=stg>${AG.map(a=>`<div class=card><h3>${a[0]}</h3><p class=mu style="margin:0">${a[1]}</p></div>`).join('')}</div>
-<div class="g g2 cc"><div class=card><h3>What it does</h3><ul><li>Tests 98.7% of the population instead of a sample</li><li>Reads trade documents and extracts parties, goods and end-use wording</li><li>Ties every claim to record IDs</li></ul></div><div class=card><h3>What it never does</h3><ul><li>Hold, release or approve a payment or shipment</li><li>Write to source systems</li><li>Make legal, licence or clearance decisions</li></ul></div></div></div>
-<div class=sec><h2>One question, one run</h2><p class=mu>“${S.dup.q}”</p><div class=card>${S.dup.tr.map(x=>`<div class=tr><b>✓ ${x[0]}</b><span>${x[2]} · ${x[3]}</span><code>${x[1]}</code><i></i></div>`).join('')}<p style="margin-top:12px">${S.dup.sum}</p></div></div>
-<div class=sec><h2>Its toolkit</h2><p class=mu>${TL.length} registered tools. The agent can act only through these, each with a schema and a permission level.</p><div>${TC.map(c=>`<span class=chip><b>${c[1]}</b> ${c[0]}</span>`).join('')}</div>
-<div class=row style="margin-top:18px"><a class=btn href="#agent" style="text-decoration:none">Open agent console</a><a class="btn s" href="#process" style="text-decoration:none">See before and after</a><a class="btn s" href="#tools" style="text-decoration:none">Browse tools</a><a class="btn s" href="#analytics" style="text-decoration:none">Explore analytics</a></div></div>`;
+V.home=()=>`<div class=hero><span class=tag>Operational performance · Rolling 12 weeks</span><h1>Operations overview</h1><p class=mu style="font-size:16px">A cross-site view of delivery, workflow health, capacity and technical-data performance across 7 countries and 8 business units.</p><div class=row style="margin-top:12px"><a class="btn" href="#performance" style="text-decoration:none">Open performance cockpit</a><a class="btn s" href="#agent" style="text-decoration:none">Explore performance agent</a></div></div>
+<div class=sec><div class=row style="justify-content:space-between"><div><h2>Performance snapshot</h2><p class=mu>Illustrative operational dataset · Rolling 12 weeks</p></div><span class=tag>7 countries · 8 business units</span></div>
+<div class="g g4">
+<div class="card kpi"><span>On-time delivery</span><b class=num>94.2%</b><i class=dn>−0.8 pts vs target</i></div>
+<div class="card kpi"><span>Open work in progress</span><b class=num>348</b><i class=up>−6.4% vs prior period</i></div>
+<div class="card kpi"><span>Median cycle time</span><b class=num>4.3 days</b><i class=dn>+0.3 days vs target</i></div>
+<div class="card kpi"><span>First-pass yield</span><b class=num>95.6%</b><i class=up>+1.4 pts vs prior period</i></div>
+<div class="card kpi"><span>Throughput</span><b class=num>2,846</b><i class=up>+7.8% vs prior period</i></div>
+<div class="card kpi"><span>Backlog over SLA</span><b class=num>42</b><i class=dn>9 high-priority items</i></div>
+<div class="card kpi"><span>Rework rate</span><b class=num>4.4%</b><i class=dn>0.4 pts above target</i></div>
+<div class="card kpi"><span>Data completeness</span><b class=num>98.7%</b><i class=up>+0.9 pts vs prior period</i></div>
+</div></div>
+<div class="g g2">
+<div class=card><h3>Operational event stream</h3><p class=mu>Recent workflow signals from the illustrative multi-site dataset</p><div class=row style="justify-content:space-between;margin:10px 0"><span class=mu>Events processed · today</span><b class=num>18,420</b></div>
+<div class=tr><b><span class="tag r">High</span> Delivery milestone at risk</b><span>France · Final assembly · 10:42:18</span></div>
+<div class=tr><b><span class="tag a">Medium</span> Technical document awaiting validation</b><span>Germany · Documentation · 10:41:52</span></div>
+<div class=tr><b><span class="tag a">Medium</span> Supplier input received after SLA</b><span>Netherlands · Supplier operations · 10:41:27</span></div>
+<div class=tr><b><span class="tag g">Low</span> Work package completed</b><span>Spain · Production support · 10:40:59</span></div>
+<div class=tr><b><span class="tag r">High</span> Backlog threshold exceeded</b><span>United Kingdom · Planning · 10:40:31</span></div>
+<div class=tr><b><span class="tag a">Medium</span> Capacity utilisation above plan</b><span>India · Engineering services · 10:39:58</span></div>
+<p class=note>Simulated operational event stream. No live company systems are connected.</p></div>
+<div class=card><h3>Workflow health by priority</h3><p class=mu>Open operational exceptions · illustrative counts</p>
+<div style="margin-top:18px"><div class=row style="justify-content:space-between"><span>Critical</span><b>9</b></div><div class=bar><i style="width:18%;background:var(--rd)"></i></div></div>
+<div style="margin-top:16px"><div class=row style="justify-content:space-between"><span>At risk</span><b>42</b></div><div class=bar><i style="width:58%;background:var(--am)"></i></div></div>
+<div style="margin-top:16px"><div class=row style="justify-content:space-between"><span>Within SLA</span><b>297</b></div><div class=bar><i style="width:88%;background:var(--gr)"></i></div></div>
+<p class=note>Priority reflects operational impact and SLA exposure, not compliance findings.</p></div>
+</div>
+<div class="g g2">
+<div class=card><h3>Performance by business unit</h3><p class=mu>On-time delivery and open work items</p><div class=sc><table><thead><tr><th>Business unit</th><th>OTD</th><th>Open WIP</th><th>Trend</th></tr></thead><tbody>
+<tr><td>Final assembly</td><td>96.1%</td><td>62</td><td class=up>Improving</td></tr><tr><td>Engineering services</td><td>93.8%</td><td>54</td><td class=dn>At risk</td></tr><tr><td>Technical documentation</td><td>91.7%</td><td>71</td><td class=dn>At risk</td></tr><tr><td>Supplier operations</td><td>94.6%</td><td>48</td><td class=up>Improving</td></tr><tr><td>Production planning</td><td>95.2%</td><td>39</td><td class=up>Stable</td></tr><tr><td>Quality operations</td><td>94.9%</td><td>32</td><td class=up>Stable</td></tr><tr><td>Customer support</td><td>93.4%</td><td>24</td><td class=dn>At risk</td></tr><tr><td>Industrial systems</td><td>95.8%</td><td>18</td><td class=up>Improving</td></tr>
+</tbody></table></div></div>
+<div class=card><h3>Delivery performance by country</h3><p class=mu>Cross-country comparison · OTD</p><div class=sc><table><thead><tr><th>Country</th><th>OTD</th><th>Cycle time</th><th>Open WIP</th></tr></thead><tbody>
+<tr><td>France</td><td>95.1%</td><td>4.0 d</td><td>86</td></tr><tr><td>Germany</td><td>94.8%</td><td>4.1 d</td><td>64</td></tr><tr><td>United Kingdom</td><td>92.7%</td><td>4.7 d</td><td>53</td></tr><tr><td>Spain</td><td>95.4%</td><td>3.9 d</td><td>42</td></tr><tr><td>India</td><td>93.6%</td><td>4.5 d</td><td>57</td></tr><tr><td>Netherlands</td><td>94.3%</td><td>4.2 d</td><td>28</td></tr><tr><td>Belgium</td><td>93.9%</td><td>4.4 d</td><td>18</td></tr>
+</tbody></table></div></div></div>
+<div class=sec><h2>Priority recovery queue</h2><p class=mu>Exceptions requiring operational ownership and follow-up</p><div class=card><div class=sc><table><thead><tr><th>Ref</th><th>Operational issue</th><th>Site</th><th>Impact</th><th>Priority</th><th>Age</th></tr></thead><tbody>
+<tr><td>OP-2407</td><td>Technical document validation backlog</td><td>Germany</td><td>Delivery milestone risk</td><td><span class="tag r">High</span></td><td>4 d</td></tr>
+<tr><td>OP-2411</td><td>Supplier response beyond SLA</td><td>Netherlands</td><td>Work package blocked</td><td><span class="tag r">High</span></td><td>2 d</td></tr>
+<tr><td>OP-2418</td><td>Capacity constraint in final review</td><td>United Kingdom</td><td>Cycle time +1.2 d</td><td><span class="tag a">Medium</span></td><td>3 d</td></tr>
+<tr><td>OP-2422</td><td>Rework above threshold</td><td>India</td><td>First-pass yield impact</td><td><span class="tag a">Medium</span></td><td>1 d</td></tr>
+<tr><td>OP-2429</td><td>Missing workflow event timestamps</td><td>France</td><td>Reporting completeness</td><td><span class="tag a">Medium</span></td><td>0 d</td></tr>
+<tr><td>OP-2433</td><td>Late engineering input</td><td>Spain</td><td>Downstream hand-off delay</td><td><span class="tag g">Low</span></td><td>0 d</td></tr>
+</tbody></table></div><p class=note>Each item is designed to carry an owner, recovery action, due date and status in the Control Room.</p><div class=row><a class="btn" href="#performance" style="text-decoration:none">Investigate bottlenecks</a><a class="btn s" href="#agent" style="text-decoration:none">Ask the performance agent</a></div></div></div>
+<div class=sec><h2>Scheduled operational checks</h2><p class=mu>Daily monitoring and reporting cadence</p><div class=card><div class=sc><table><thead><tr><th>Check</th><th>Purpose</th><th>Run</th><th>Status</th><th>Duration</th></tr></thead><tbody>
+<tr><td>Workflow health monitor</td><td>SLA, ageing and blocked items</td><td>06:15</td><td><span class="tag g">Success</span></td><td>2m 12s</td></tr>
+<tr><td>KPI reconciliation</td><td>Source-to-dashboard consistency</td><td>06:22</td><td><span class="tag g">Success</span></td><td>2m 48s</td></tr>
+<tr><td>Supplier performance digest</td><td>Late inputs and quality trends</td><td>06:31</td><td><span class="tag g">Success</span></td><td>3m 05s</td></tr>
+<tr><td>Delivery risk early warning</td><td>Milestone risk and dependency checks</td><td>06:40</td><td><span class="tag g">Success</span></td><td>3m 31s</td></tr>
+<tr><td>Capacity and backlog forecast</td><td>Demand versus available capacity</td><td>06:47</td><td><span class="tag a">Warning · 1 retry</span></td><td>5m 19s</td></tr>
+</tbody></table></div><p class=note>Scheduled checks are simulated examples, not connected production jobs.</p></div></div>`
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hgo],[data-hp]');if(!b)return;let k,t;if(b.dataset.hp){k=b.dataset.hp;t=S[k].q}else{t=$('#hq').value.trim();if(!t)return;k=guess(t)}location.hash='#agent';setTimeout(()=>run(k,t),120)});
 document.addEventListener('keydown',e=>{if(e.target.id==='hq'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();document.querySelector('[data-hgo]').click()}});
 (()=>{
